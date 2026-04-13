@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Product</h2>
+
+<form method="POST" class="form-box">
+    <label>Product Name</label>
+    <input type="text" name="name" value="{{ product.name }}" required>
+
+    <label>Price</label>
+    <input type="number" step="0.01" name="price" value="{{ product.price }}" required>
+
+    <label>Old Price</label>
+    <input type="number" step="0.01" name="old_price" value="{{ product.old_price or '' }}">
+
+    <label>Image URL</label>
+    <input type="text" name="image" value="{{ product.image }}">
+
+    <label>Category</label>
+    <input type="text" name="category" value="{{ product.category or '' }}">
+
+    <label>Description</label>
+    <textarea name="description">{{ product.description or '' }}</textarea>
+
+    <label>Rating</label>
+    <input type="number" step="0.1" name="rating" value="{{ product.rating or 4.0 }}">
+
+    <label>Badge</label>
+    <input type="text" name="badge" value="{{ product.badge or '' }}">
+
+    <button type="submit" class="btn">Update Product</button>
+</form>
+{% endblock %}

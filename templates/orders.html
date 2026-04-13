@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Orders</h2>
+
+{% if all_orders %}
+    {% for entry in all_orders %}
+        <div class="order-box">
+            <h3>Order ID: {{ entry["order"]["id"] }}</h3>
+            <p><strong>Name:</strong> {{ entry["order"]["customer_name"] }}</p>
+            <p><strong>Phone:</strong> {{ entry["order"]["customer_phone"] }}</p>
+            <p><strong>Address:</strong> {{ entry["order"]["customer_address"] }}</p>
+            <p><strong>Total:</strong> ₹{{ entry["order"]["total_amount"] }}</p>
+            <p><strong>Payment Ref:</strong> {{ entry["order"]["payment_ref"] }}</p>
+            <p><strong>Payment Status:</strong> {{ entry["order"]["payment_status"] }}</p>
+
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                </tr>
+
+                    {% for item in entry["items"] %}                <tr>
+                    <td>{{ item["product_name"] }}</td>
+                    <td>₹{{ item["price"] }}</td>
+                    <td>{{ item["quantity"] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No orders found.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+<div class="checkout-page">
+    <form method="POST" class="form-box">
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" required>
+
+        <label>Address</label>
+        <textarea name="address" required></textarea>
+
+        <label>Payment UTR / Transaction ID</label>
+        <input type="text" name="payment_ref" placeholder="Enter payment reference number" required>
+
+        <div class="checkout-summary">
+            <p>Subtotal: ₹{{ summary.subtotal }}</p>
+            <p>Shipping: ₹{{ summary.shipping }}</p>
+            <h3>Total Amount: ₹{{ summary.grand_total }}</h3>
+        </div>
+
+        <button type="submit" class="btn">Place Order</button>
+    </form>
+
+    <div class="qr-box">
+        <h3>Scan & Pay</h3>
+        <img src="static/images/qr_code.jpeg"alt="Payment QR Code">
+        <p><strong>Total:</strong> ₹{{ summary.grand_total }}</p>
+        <p>After payment, enter your UTR / Transaction ID and place the order.</p>
+    </div>
+</div>
+{% endblock %}
